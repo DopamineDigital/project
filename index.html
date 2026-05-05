@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>تحدي الفريقين: الكحوليات والتدخين للجسد الرياضي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #00d29d;
+            --red: #ff4757;
+            --gold: #ffcf33;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+            user-select: none;
+        }
+
+        html, body { 
+            width: 100vw; 
+            height: 100vh; 
+            overflow: hidden; 
+            background: var(--dark-bg);
+            background-image: radial-gradient(circle at top left, #1e1b4b, transparent), 
+                              radial-gradient(circle at bottom right, #0f172a, transparent);
+            position: fixed;
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-main);
+        }
+
+        .screen {
+            display: none; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: space-between;
+            width: 100%; 
+            height: 100%; 
+            padding: calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 20px) 24px;
+            position: absolute; 
+            top: 0; 
+            left: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .screen.active { display: flex; animation: fadeIn 0.5s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hero-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        /* تنسيق احترافي ومكبر لـ "دوبامين ديجيتال" */
+        .brand-header {
+            font-size: 36px; /* تكبير الخط */
+            font-weight: 900;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 25px rgba(255, 207, 51, 0.3);
+            filter: drop-shadow(0 0 10px rgba(255, 207, 51, 0.2));
+            animation: brandShine 4s infinite linear;
+        }
+
+        @keyframes brandShine {
+            0% { background-position: -200%; }
+            100% { background-position: 200%; }
+        }
+
+        .icon-main { 
+            font-size: 90px; 
+            margin-bottom: 15px; 
+            filter: drop-shadow(0 15px 30px rgba(255, 207, 51, 0.4));
+            animation: bounce 3s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .title-main { 
+            font-size: 34px; 
+            font-weight: 900; 
+            color: var(--text-main); 
+            text-align: center; 
+            line-height: 1.2; 
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .subtitle-main { 
+            font-size: 18px; 
+            color: var(--text-muted); 
+            margin-bottom: 35px; 
+            text-align: center; 
+        }
+
+        .setup-box { width: 100%; display: grid; gap: 15px; margin-bottom: 35px; }
+        
+        .team-input-group { 
+            background: var(--card-bg); 
+            border: 1px solid var(--border-color); 
+            border-radius: 20px; 
+            padding: 16px; 
+            transition: 0.3s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-input-group:focus-within {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        .team-input-group input {
+            width: 100%; 
+            background: transparent; 
+            border: none; 
+            color: white;
+            padding: 5px; 
+            text-align: center; 
+            font-family: 'Cairo';
+            font-size: 18px; 
+            font-weight: 700;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green) 0%, #059669 100%); 
+            color: white; 
+            border: none;
+            width: 100%; 
+            padding: 20px; 
+            font-size: 22px; 
+            font-weight: 900;
+            border-radius: 18px; 
+            cursor: pointer; 
+            box-shadow: 0 10px 25px -5px rgba(0, 210, 157, 0.4);
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary:active { transform: scale(0.97); }
+
+        /* تنسيق زر "للمزيد" */
+        .more-info-link {
+            margin-top: 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .more-info-link:hover {
+            color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .match-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 12px;
+        }
+
+        .score-pill { 
+            padding: 14px; 
+            border-radius: 22px; 
+            background: var(--card-bg); 
+            border: 2px solid transparent; 
+            text-align: center; 
+            flex: 1; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        
+        .pill-1 { border-bottom: 4px solid var(--green); color: var(--green); }
+        .pill-2 { border-bottom: 4px solid var(--red); color: var(--red); }
+        
+        .active-turn { 
+            border: 2px solid white; 
+            transform: scale(1.08); 
+            background: #2d3748;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .timer-display {
+            width: 75px; height: 75px; 
+            border: 4px solid var(--green); 
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 30px; font-weight: 900; 
+            background: var(--card-bg);
+            box-shadow: inset 0 0 15px rgba(0, 210, 157, 0.2);
+        }
+        
+        .timer-red { 
+            border-color: var(--red); 
+            color: var(--red); 
+            animation: shake 0.2s infinite; 
+            box-shadow: inset 0 0 15px rgba(255, 71, 87, 0.2);
+        }
+
+        .game-content { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; max-width: 500px;}
+        
+        .question-container {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .question-text { font-size: 22px; font-weight: 700; text-align: center; line-height: 1.5; color: white; }
+
+        .options-container { display: grid; gap: 14px; width: 100%; }
+        
+        .option-button {
+            background: var(--card-bg); 
+            border: 1px solid var(--border-color); 
+            color: white;
+            padding: 18px 24px; 
+            border-radius: 18px; 
+            font-family: 'Cairo'; 
+            font-size: 18px; 
+            font-weight: 600;
+            text-align: center; 
+            transition: all 0.2s;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .option-button:active { transform: translateY(2px); }
+
+        .option-button.correct { 
+            background: var(--green) !important; 
+            border-color: #059669; 
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 210, 157, 0.4);
+        }
+
+        .option-button.wrong { 
+            background: var(--red) !important; 
+            border-color: #dc2626; 
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .action-area { width: 100%; height: 90px; display: flex; align-items: center; justify-content: center; }
+        
+        .btn-next {
+            background: white; 
+            color: var(--dark-bg); 
+            width: 100%; 
+            max-width: 400px; 
+            padding: 18px; 
+            border-radius: 18px; 
+            font-weight: 900; 
+            font-size: 20px; 
+            border: none; 
+            display: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+
+        .footer-logo { font-size: 13px; color: var(--text-muted); text-align: center; padding: 10px; }
+        .footer-logo span { color: var(--gold); font-weight: 800; }
+
+        @keyframes shake { 0% { transform: translate(0); } 25% { transform: translate(2px); } 75% { transform: translate(-2px); } }
+        
+        #winnerText {
+            background: linear-gradient(45deg, #fff, var(--gold), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+    </style>
+</head>
+<body>
+
+<!-- Setup Screen -->
+<div id="setupScreen" class="screen active">
+    <div class="hero-container">
+        <!-- اسم المتجر مكبر واحترافي -->
+        <div class="brand-header">دوبامين ديجيتال</div>
+        
+        <div class="icon-main">🏆</div>
+        <h1 class="title-main">تحدي الفريقين</h1>
+        <h2 class="subtitle-main">الكحوليات والتدخين للجسد الرياضي</h2>
+        
+        <div class="setup-box">
+            <div class="team-input-group" style="border-right: 6px solid var(--green)">
+                <input type="text" id="t1" value="الفريق الأول" maxlength="15">
+            </div>
+            <div class="team-input-group" style="border-right: 6px solid var(--red)">
+                <input type="text" id="t2" value="الفريق الثاني" maxlength="15">
+            </div>
+        </div>
+        
+        <button class="btn-primary" onclick="startGame()">ابدأ التحدي 🎮</button>
+        
+        <!-- أيقونة للمزيد مع رابط المتجر -->
+        <a href="https://dopamine-digitals.com/" target="_blank" class="more-info-link">
+            للمزيد من التحديات
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+    </div>
+    <div class="footer-logo">صنع بكل إبداع بواسطة <span>متجر دوبامين ديجيتال</span></div>
+</div>
+
+<!-- Game Screen -->
+<div id="gameScreen" class="screen">
+    <div class="match-header">
+        <div class="score-pill pill-1" id="card1">
+            <div id="name1" style="font-size:11px; margin-bottom: 2px; opacity: 0.8; font-weight: 700;"></div>
+            <div id="s1" style="font-size:30px; font-weight:900">0</div>
+        </div>
+        <div class="timer-display" id="timer">15</div>
+        <div class="score-pill pill-2" id="card2">
+            <div id="name2" style="font-size:11px; margin-bottom: 2px; opacity: 0.8; font-weight: 700;"></div>
+            <div id="s2" style="font-size:30px; font-weight:900">0</div>
+        </div>
+    </div>
+    <div class="game-content">
+        <div class="question-container">
+            <h2 id="qText" class="question-text"></h2>
+        </div>
+        <div class="options-container" id="options"></div>
+    </div>
+    <div class="action-area">
+        <button id="nextBtn" class="btn-next" onclick="nextQ()">السؤال التالي ←</button>
+    </div>
+</div>
+
+<!-- End Screen -->
+<div id="endScreen" class="screen">
+    <div class="hero-container">
+        <span style="font-size: 110px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4))">🎉</span>
+        <h3 style="color: var(--text-muted); margin-bottom: 10px; font-size: 20px;">الفائز في التحدي هو</h3>
+        <h2 id="winnerText" style="font-size: 46px; margin: 10px 0; text-align:center;"></h2>
+        <div style="margin-bottom: 40px;"></div>
+        <button class="btn-primary" onclick="resetGame()" style="background: var(--card-bg); border: 1px solid var(--border-color);">إعادة المحاولة 🔄</button>
+        
+        <!-- رابط المتجر أسفل إعادة المحاولة -->
+        <a href="https://dopamine-digitals.com/" target="_blank" class="more-info-link">
+            اضغط هنا للمزيد
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+    </div>
+    <div class="footer-logo">صنع بواسطة <span>متجر دوبامين ديجيتال</span></div>
+</div>
+
+<script>
+// Audio context setup
+let audioCtx;
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+}
+
+function playFX(frequency, type, duration, volume = 0.1) {
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+    
+    gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + duration);
+}
+
+const questions = [
+    { q: "ما المادة التي تغلف الرئتين وتصعّب التنفس لدى المدخنين؟", a: ["النيكوتين", "القطران", "الأكسجين", "الكحول"], c: "القطران" },
+    { q: "يحتوي الدخان على أول أكسيد الكربون الذي يقلل من وصول _____ للعضلات؟", a: ["النيكوتين", "الدهون", "الأكسجين", "الماء"], c: "الأكسجين" },
+    { q: "ماذا يفعل النيكوتين في الشرايين؟", a: ["يوسعها", "يضيقها", "لا يؤثر", "يطهرها"], c: "يضيقها" },
+    { q: "أي مادة تبطئ تخليق البروتين العضلي وتضعف العضلات؟", a: ["البروتين", "الكحول", "الماء", "الحديد"], c: "الكحول" },
+    { q: "لماذا يشعر الرياضي المدخن بالتعب بسرعة؟", a: ["لزيادة الأكسجين", "لنقص الأكسجين", "لقوة العضلات", "لتحسن التنفس"], c: "لنقص الأكسجين" },
+    { q: "الكحول مادة مدرة للبول، مما يسبب للرياضي حالة من...؟", a: ["النشاط", "الجفاف", "القوة", "التركيز"], c: "الجفاف" },
+    { q: "ما أثر التدخين على معدل ضربات القلب أثناء الراحة؟", a: ["يخفضها", "يرفعها", "ينظمها", "لا يغيرها"], c: "يرفعها" },
+    { q: "التدخين يقلل من مرونة...؟", a: ["العظام", "الحويصلات الهوائية", "الشعر", "الأظافر"], c: "الحويصلات الهوائية" },
+    { q: "كيف يؤثر الكحول على زمن رد الفعل لدى الرياضي؟", a: ["يسرعه", "يضعفه ويبطئه", "لا يؤثر", "يجعله أدق"], c: "يضعفه ويبطئه" },
+    { q: "تضيق الشرايين بسبب النيكوتين يعيق وصول _____ للعضلات؟", a: ["الدخان", "المغذيات", "الأملاح", "الفيروسات"], c: "المغذيات" },
+    { q: "ما هو العدو الأول للأداء الرياضي والجهاز التنفسي؟", a: ["النوم", "التدخين", "الفواكه", "الماء"], c: "التدخين" },
+    { q: "الكحول يعيق القدرة على استعادة القدرة البدنية بعد...؟", a: ["الأكل", "الإصابات", "القراءة", "النوم"], c: "الإصابات" },
+    { q: "أول أكسيد الكربون يجعل القلب يعمل بـ...؟", a: ["راحة أكبر", "جهد إضافي", "سرعة أقل", "كفاءة عالية"], c: "جهد إضافي" },
+    { q: "ما هي المادة التي تسبب نقص مرونة الرئتين؟", a: ["الماء", "القطران", "الهواء النقي", "البروتين"], c: "القطران" },
+    { q: "يهدف التعليم الصحي إلى تعزيز نمط حياة...؟", a: ["خامل", "صحي", "ضار", "سريع"], c: "صحي" },
+    { q: "يؤدي النيكوتين إلى قلة تدفق...؟", a: ["الدم", "اللعاب", "العرق", "الدموع"], c: "الدم" },
+    { q: "هل هناك أي علاقة إيجابية بين التدخين واللياقة البدنية؟", a: ["نعم", "لا توجد أي علاقة", "ربما", "في الصباح فقط"], c: "لا توجد أي علاقة" },
+    { q: "تلف العضلات وضعف كفاءتها ينتج عن تعاطي...؟", a: ["الفيتامينات", "الكحول", "العصائر", "الحليب"], c: "الكحول" },
+    { q: "يؤدي التدخين إلى زيادة ضغط...؟", a: ["العين", "الدم", "الأذن", "الرأس"], c: "الدم" },
+    { q: "زمن رد الفعل والتناسق الحركي يتأثران سلبًا بـ...؟", a: ["التمارين", "الكحول", "الفواكه", "الخضروات"], c: "الكحول" }
+];
+
+let s1=0, s2=0, curIdx=0, turn=1, timer, time=15, canPlay=true;
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function startGame() {
+    initAudio();
+    s1=0; s2=0; curIdx=0; turn=1;
+    document.getElementById('name1').innerText = document.getElementById('t1').value;
+    document.getElementById('name2').innerText = document.getElementById('t2').value;
+    document.getElementById('s1').innerText = s1;
+    document.getElementById('s2').innerText = s2;
+    showScreen('gameScreen');
+    loadQ();
+}
+
+function loadQ() {
+    canPlay = true; 
+    time = 15;
+    const q = questions[curIdx];
+    document.getElementById('qText').innerText = q.q;
+    document.getElementById('timer').innerText = time;
+    document.getElementById('timer').className = 'timer-display';
+    document.getElementById('nextBtn').style.display = 'none';
+    
+    document.getElementById('card1').classList.toggle('active-turn', turn === 1);
+    document.getElementById('card2').classList.toggle('active-turn', turn === 2);
+    
+    const optsBox = document.getElementById('options');
+    optsBox.innerHTML = '';
+    const shuffled = [...q.a].sort(() => Math.random() - 0.5);
+    shuffled.forEach(txt => {
+        const b = document.createElement('button');
+        b.className = 'option-button';
+        b.innerText = txt;
+        b.onclick = () => checkAns(txt, b);
+        optsBox.appendChild(b);
+    });
+    
+    clearInterval(timer);
+    timer = setInterval(() => {
+        time--; 
+        document.getElementById('timer').innerText = time;
+        
+        if (time > 5) {
+            playFX(800, 'sine', 0.1, 0.05); 
+        } else if (time > 0) {
+            document.getElementById('timer').classList.add('timer-red');
+            playFX(1200, 'triangle', 0.15, 0.1); 
+        }
+
+        if(time <= 0) { 
+            clearInterval(timer); 
+            canPlay = false; 
+            playFX(150, 'sawtooth', 0.5, 0.2); 
+            revealAns(); 
+            document.getElementById('nextBtn').style.display = 'block'; 
+        }
+    }, 1000);
+}
+
+function checkAns(txt, b) {
+    if(!canPlay) return;
+    canPlay = false; 
+    clearInterval(timer);
+    const q = questions[curIdx];
+    if(txt === q.c) {
+        playFX(600, 'sine', 0.4, 0.15); 
+        b.classList.add('correct');
+        if(turn === 1) s1++; else s2++;
+    } else {
+        playFX(200, 'sawtooth', 0.4, 0.15); 
+        b.classList.add('wrong'); 
+        revealAns();
+    }
+    document.getElementById('s1').innerText = s1;
+    document.getElementById('s2').innerText = s2;
+    document.getElementById('nextBtn').style.display = 'block';
+}
+
+function revealAns() {
+    document.querySelectorAll('.option-button').forEach(b => {
+        if(b.innerText === questions[curIdx].c) b.classList.add('correct');
+    });
+}
+
+function nextQ() {
+    curIdx++; 
+    turn = turn === 1 ? 2 : 1;
+    if(curIdx < questions.length) loadQ(); else finish();
+}
+
+function finish() {
+    showScreen('endScreen');
+    const n1 = document.getElementById('name1').innerText;
+    const n2 = document.getElementById('name2').innerText;
+    
+    let winnerName = "";
+    if (s1 > s2) {
+        winnerName = n1;
+    } else if (s2 > s1) {
+        winnerName = n2;
+    } else {
+        winnerName = "تعادل الفريقين!";
+    }
+    
+    document.getElementById('winnerText').innerText = winnerName;
+    playFX(500, 'sine', 1.0, 0.2); 
+}
+
+function resetGame() { showScreen('setupScreen'); }
+</script>
+</body>
+</html>
